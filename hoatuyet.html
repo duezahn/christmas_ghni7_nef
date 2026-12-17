@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hiệu ứng tuyết rơi</title>
+
+<style>
+   
+    .snowflake {
+        position: fixed;
+        top: -30px;
+        color: white;
+        user-select: none;
+        pointer-events: none;
+        z-index: 9999;
+        animation: snowfall linear forwards;
+        text-shadow: 0 0 8px white;
+    }
+
+    @keyframes snowfall {
+        0% {
+            transform: translate3d(0, 0, 0) rotate(0deg);
+            opacity: 0;
+        }
+
+        10% {
+            opacity: 1;
+        }
+
+        100% {
+            transform: translate3d(var(--wind), 110vh, 0)
+                       rotate(360deg);
+            opacity: 0.3;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<script>
+    function createSnowflake() {
+        const snow = document.createElement("div");
+
+        snow.className = "snowflake";
+
+        // Ký tự tuyết ngẫu nhiên
+        const symbols = ["❄", "❅", "❆", "✻", "✼"];
+        snow.innerHTML = symbols[
+            Math.floor(Math.random() * symbols.length)
+        ];
+
+        // Vị trí ngẫu nhiên
+        snow.style.left = Math.random() * 100 + "vw";
+
+        // Kích thước ngẫu nhiên
+        snow.style.fontSize = (10 + Math.random() * 25) + "px";
+
+        // Tốc độ rơi ngẫu nhiên
+        const duration = 5 + Math.random() * 8;
+        snow.style.animationDuration = duration + "s";
+
+        // Hướng gió ngẫu nhiên
+        snow.style.setProperty(
+            "--wind",
+            (Math.random() * 200 - 100) + "px"
+        );
+
+        // Độ trong suốt
+        snow.style.opacity = Math.random();
+
+        document.body.appendChild(snow);
+
+        // Xóa bông tuyết sau khi rơi
+        setTimeout(() => {
+            snow.remove();
+        }, duration * 1000);
+    }
+
+    // Tạo tuyết liên tục
+    setInterval(createSnowflake, 100);
+</script>
+
+</body>
+</html>
